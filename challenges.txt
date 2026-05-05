@@ -1,0 +1,12 @@
+Challenges I faced:
+
+1. Pixels not being exactly black
+
+    Problem: Some of the pixels were not exactly black. A few pixels have the value 1 or are slightly off-black, facing towards grey
+    Solution: I implemented a BLACK_THRESHOLD constant. Instead of checking for absolute black (0,0,0), the algorithm evaluates if the Red, Green, and Blue components are all below a level of 120
+
+2. Optimization using the middle line
+
+    Problem: Scanning the whole image is not necessary and will take time. (To process full image we can use DFS algorithm to calcualte number of islands, but this is not required in this case)
+    Solution: The assignment says "The same line will exist on both the top half of the image and the bottom half as a continuous straight line." Because the line is continuous, it must pass through the center. I simplified the algorithm to only look at the middle line of pixels (height / 2). This makes the code faster and simpler since a pixel in the center will be black if a line exists
+
